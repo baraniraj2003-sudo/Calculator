@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>H+L+C / 3 Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>(H + L + C) / 3</h1>
+        <p class="muted">Paste an OHLC line or enter H, L, C values. We'll show the math.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card inputs">
+        <div class="field">
+          <label for="ohlc">Paste OHLC line (optional)</label>
+          <textarea id="ohlc" placeholder="e.g. O124,737.61 H124,850.00 L122,504.03 C123,474.75 −1,261.38 (−1.01%)" rows="3"></textarea>
+          <small class="muted">We'll try to extract H, L, C automatically.</small>
+        </div>
+
+        <div class="dropgrid">
+          <div class="dropzone" id="dropzone" tabindex="0">
+            <div class="dz-inner">
+              <div class="dz-title">Paste or drop an image with OHLC text</div>
+              <div class="dz-sub muted">We’ll OCR it to read H / L / C</div>
+              <input id="fileInput" type="file" accept="image/*" hidden>
+              <button id="browseBtn" class="ghost small">Choose image</button>
+            </div>
+            <img id="preview" alt="preview" style="display:none;" />
+          </div>
+          <div id="ocrStatus" class="muted"></div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="high">H (High)</label>
+            <input id="high" type="text" inputmode="decimal" placeholder="124,850.00">
+          </div>
+          <div class="field">
+            <label for="low">L (Low)</label>
+            <input id="low" type="text" inputmode="decimal" placeholder="122,504.03">
+          </div>
+          <div class="field">
+            <label for="close">C (Close)</label>
+            <input id="close" type="text" inputmode="decimal" placeholder="123,474.75">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="calcBtn">Calculate</button>
+          <button id="clearBtn" class="ghost">Clear</button>
+        </div>
+      </section>
+
+      <section class="card output" id="output" aria-live="polite"></section>
+    </main>
+
+    <footer class="container footer">
+      <span class="muted">Made for quick midpoint checks.</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
